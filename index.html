@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For SIA ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2 family=Caveat:wght@600&family=Fredoka:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            background: #050507;
+            color: #f4f4f5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* 🌸 BACKGROUND JADOO: FALLING CHERRY BLOSSOM PETALS */
+        .cherry-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            background: linear-gradient(135deg, #ffb3c1, #ffccd5);
+            border-radius: 150% 0 150% 150%;
+            opacity: 0.7;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-20px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% {
+                transform: translateY(105vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .petal:nth-child(1) { left: 10%; width: 12px; height: 8px; animation-duration: 8s; animation-delay: 0s; }
+        .petal:nth-child(2) { left: 25%; width: 16px; height: 11px; animation-duration: 11s; animation-delay: 1.5s; }
+        .petal:nth-child(3) { left: 40%; width: 10px; height: 7px; animation-duration: 9s; animation-delay: 3s; }
+        .petal:nth-child(4) { left: 55%; width: 14px; height: 10px; animation-duration: 12s; animation-delay: 0.5s; }
+        .petal:nth-child(5) { left: 70%; width: 18px; height: 12px; animation-duration: 10s; animation-delay: 4s; }
+        .petal:nth-child(6) { left: 85%; width: 11px; height: 8px; animation-duration: 7s; animation-delay: 2s; }
+        .petal:nth-child(7) { left: 95%; width: 15px; height: 10px; animation-duration: 13s; animation-delay: 5s; }
+
+        /* 🎀 DYNAMIC STICKERS OVERLAY */
+        .floating-sticker {
+            position: fixed;
+            pointer-events: none;
+            z-index: 3;
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            opacity: 0.85;
+            animation: driftLoop 8s ease-in-out infinite alternate;
+        }
+
+        .k1 { top: 12%; left: 6%; animation-delay: 0s; }
+        .k2 { bottom: 15%; right: 6%; width: 85px; animation-delay: -2s; }
+        .h1 { top: 45%; left: 8%; width: 55px; animation-delay: -4s; }
+
+        @keyframes driftLoop {
+            0% { transform: translateY(0) rotate(-5deg); }
+            100% { transform: translateY(-35px) rotate(10deg); }
+        }
+
+        /* ⏱️ KHURAFATI LIVE COUNTDOWN LAYER */
+        #countdown-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #050507;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .timer-hamster {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            margin-bottom: -10px;
+            animation: gentlePulse 2s infinite;
+        }
+
+        .timer-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            color: #ffccd5;
+            letter-spacing: 0.5px;
+            min-height: 40px;
+            transition: opacity 0.4s ease;
+        }
+
+        .timer-digits {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3.5rem;
+            color: #ffffff;
+            text-shadow: 0 0 35px rgba(255, 204, 213, 0.5);
+            margin: 15px 0;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .timer-sub {
+            font-size: 0.8rem;
+            color: #71717a;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* 🪐 MAIN LETTER DISPLAY STAGE */
+        #main-stage {
+            display: none;
+            width: 100%;
+            max-width: 360px;
+            padding: 20px;
+            text-align: center;
+            z-index: 10;
+            animation: smoothFade 0.6s ease-out forwards;
+        }
+
+        @keyframes smoothFade {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ✉️ INTERACTIVE ENVELOPE DESIGN */
+        .envelope-container {
+            cursor: pointer;
+            margin: 40px auto;
+            position: relative;
+            width: 130px;
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .envelope-container:active { transform: scale(0.9); }
+
+        .envelope-icon {
+            font-size: 5.5rem;
+            filter: drop-shadow(0 15px 30px rgba(255, 182, 193, 0.35));
+            animation: gentlePulse 2s infinite;
+        }
+
+        @keyframes gentlePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .tap-hint {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            color: #ffccd5;
+            letter-spacing: 0.5px;
+            margin-top: -10px;
+            text-transform: uppercase;
+        }
+
+        /* ✍️ LIVE HANDWRITING CANVAS */
+        #letter-canvas {
+            display: none;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 25px;
+            border-radius: 24px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.05);
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        #letter-canvas::-webkit-scrollbar { display: none; }
+
+        .handwritten-text {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            line-height: 1.5;
+            color: #f4f4f5;
+            white-space: pre-wrap;
+        }
+
+        /* ❄️ STANDOUT STANDALONE PROMISE LINE STYLE */
+        .snowman-promise {
+            display: none;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #a5f3fc; /* Beautiful Winter Snow-Ice Blue */
+            text-align: center;
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(165, 243, 252, 0.05);
+            border-radius: 16px;
+            border: 1px dashed rgba(165, 243, 252, 0.2);
+            text-shadow: 0 0 15px rgba(165, 243, 252, 0.4);
+            line-height: 1.4;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 24px;
+            background-color: #ffccd5;
+            margin-left: 2px;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .birthday-graphic {
+            width: 100%;
+            max-height: 140px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🌸 JADOO FALLING PETALS -->
+    <div class="cherry-container">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div>
+    </div>
+
+    <!-- 🎀 BACKGROUND STICKERS -->
+    <img src="https://media.tenor.com/WbZ3Rk9L-0IAAAAi/hello-kitty-sanrio.gif" class="floating-sticker k1" alt="Kitty">
+    <img src="https://media.tenor.com/5V8Mv-eE0mIAAAAi/hello-kitty-hug.gif" class="floating-sticker k2" alt="Kitty Hug">
+    <img src="https://media.tenor.com/wob9fP0NAtQAAAAi/sad-hamster.gif" class="floating-sticker h1" alt="Hamster">
+
+    <!-- 🎵 AUDIO SOURCE -->
+    <audio id="khat-audio-core" loop src="khat.mp3"></audio>
+
+    <!-- ⏱️ LIVE REAL-TIME COUNTDOWN TIMER -->
+    <div id="countdown-screen">
+        <img src="https://media.tenor.com/wob9fP0NAtQAAAAi/sad-hamster.gif" class="timer-hamster" alt="Waiting Hamster">
+        <div class="timer-title" id="teasing-text">Sabar ka phal meetha hota hai... 🌸</div>
+        <div class="timer-digits" id="live-hub-clock">00:00:00</div>
+        <p class="timer-sub">Chupchaap countdown dekho, zyada jaldi nahi! 🤫</p>
+    </div>
+
+    <!-- STAGE 2: MAIN WORKSPACE OVERLAY -->
+    <div id="main-stage">
+        <!-- TAP TO OPEN LETTER TRIGGER -->
+        <div id="interactive-envelope" onclick="openLetterAndStartWriting()">
+            <div class="envelope-container">
+                <span class="envelope-icon">✉️</span>
+            </div>
+            <div class="tap-hint">Tap to Open Letter 🌸</div>
+        </div>
+
+        <!-- LIVE TYPEWRITER LETTER SPACE -->
+        <div id="letter-canvas">
+            <img src="https://media.tenor.com/9C89_n_pX0cAAAAi/hamster-meme.gif" class="birthday-graphic" id="bday-gif" alt="Hamster Party">
+            <span class="handwritten-text" id="typewriter-text"></span><span class="cursor" id="text-cursor"></span>
+            
+            <!-- ❄️ THE SPECIAL STANDOUT PROMISE LINE -->
+            <div class="snowman-promise" id="final-promise-line">
+                HAPPY BIRTHDAY MY SNOWMAN ☃️❤️<br>I PROMISE I WON'T LET YOU MELT DOWN... ❄️✨
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const clockDisplay = document.getElementById('live-hub-clock');
+        const countdownScreen = document.getElementById('countdown-screen');
+        const mainStage = document.getElementById('main-stage');
+        const teasingDisplay = document.getElementById('teasing-text');
+
+        // ✨ CUTE AND TEASING LINES
+        const teasingLines = [
+            "Sabar ka phal meetha hota hai... 🌸",
+            "Itna intezar toh crush ka bhi nahi kiya hoga? 😜",
+            "Chupchaap screen ko ghoorna band karo! 👀",
+            "Pata hai tum bohot excited ho, thoda aur ruko! 🤫",
+            "Yeh timer chal nahi raha ya meri dhadkan tez hai? 🥺",
+            "Ji haan, aapki curiosity ka band bajne waala hai... ✨",
+            "Arey bas thodi der aur, fir khulega secret portal! 🪐"
+        ];
+        
+        let lineIndex = 0;
+        setInterval(() => {
+            teasingDisplay.style.opacity = '0';
+            setTimeout(() => {
+                lineIndex = (lineIndex + 1) % teasingLines.length;
+                teasingDisplay.innerHTML = teasingLines[lineIndex];
+                teasingDisplay.style.opacity = '1';
+            }, 400);
+        }, 4000);
+
+        // 1. LIVE REAL-TIME COUNTDOWN ENGINE UNTIL MIDNIGHT
+        const clockTicking = setInterval(() => {
+            const now = new Date();
+            const targetMidnight = new Date();
+            targetMidnight.setHours(24, 0, 0, 0); 
+
+            const difference = targetMidnight - now;
+
+            if (difference <= 0) {
+                clearInterval(clockTicking);
+                unlockSurpriseVibe();
+            } else {
+                const hours = String(Math.floor((difference / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+                const minutes = String(Math.floor((difference / (1000 * 60)) % 60)).padStart(2, '0');
+                const seconds = String(Math.floor((difference / 1000) % 60)).padStart(2, '0');
+                
+                clockDisplay.innerHTML = `${hours}:${minutes}:${seconds}`;
+            }
+        }, 1000);
+
+        // 2. UNLOCK ENGINE TRIGGER AT 12:00 AM SHARP
+        function unlockSurpriseVibe() {
+            countdownScreen.style.opacity = '0';
+            setTimeout(() => {
+                countdownScreen.style.display = 'none';
+                mainStage.style.display = 'block';
+                fireLocalAudio();
+            }, 600);
+        }
+
+        function fireLocalAudio() {
+            const music = document.getElementById('khat-audio-core');
+            if(music) {
+                music.volume = 1.0;
+                music.play().catch(err => {
+                    console.log("Audio gesture check handled.");
+                });
+            }
+        }
+
+        // 3. HEARTFELT LETTER STRING DATA SET
+        const letterMessage = `Happy Birthday to my most special person! 🌸\n\nAaj tumhara din hai, aur main bas yahi dua karta hoon ki tum hamesha sabse zyada khush aur healthy raho. Tumhari zindagi me hamesha dher saari laughter, sukoon aur acchi health bani rahe.\n\nSach bataun toh abhi kuch hi din hue hain tumse mile hue, par pata nahi kyun aisa lagta hai jaise main tumhe janmo se jaanta hoon. Tumhare sath ek alag hi comfort aur connection feel hota hai jo bohot rare hai. Main God se bas yahi pray karta hoon ki hamari dosti hamesha aisi hi pyaari bani rahe, hum forever aise hi sath rahein aur dher saare maze karein! 🥺✨\n\nTum meri life me kitna matter karti ho aur tumhara hona mere liye kitna bada blessing hai, yeh shayad main words me kabhi poora bayaan hi nahi kar paunga. You truly deserve all the beautiful things in this world.\n\n"Sorry yaar, itna hi kar paaya... coding ka thoda hi scene aata hai mujhe, par jo bhi banaya bas tumhare face par ek pyaari si smile laane ke liye banaya hai." ❤️\n\nI hope tumhara ye saal super amazing ho aur tum hamesha aisi hi cute aur chill raho. Have the happiest and healthiest year ahead! 🌍✨`;
+
+        // 4. ACTION: ENVELOPE BURST & HANDWRITING ENGINE
+        function openLetterAndStartWriting() {
+            document.getElementById('interactive-envelope').style.display = 'none';
+            document.getElementById('letter-canvas').style.display = 'block';
+            fireLocalAudio();
+
+            if (navigator.vibrate) navigator.vibrate([40, 40]);
+            startHandwritingEffect();
+        }
+
+        // 5. CHRONO TYPEWRITER HANDWRITING GENERATOR
+        function startHandwritingEffect() {
+            let index = 0;
+            const textContainer = document.getElementById('typewriter-text');
+            const gifGraphic = document.getElementById('bday-gif');
+            const promiseBlock = document.getElementById('final-promise-line');
+            
+            function typeLetter() {
+                if(index < letterMessage.length) {
+                    textContainer.textContent += letterMessage.charAt(index);
+                    index++;
+                    
+                    let delay = 35;
+                    if(letterMessage.charAt(index-1) === '.' || letterMessage.charAt(index-1) === '!') {
+                        delay = 400; 
+                    }
+                    
+                    setTimeout(typeLetter, delay);
+                } else {
+                    document.getElementById('text-cursor').style.display = 'none';
+                    
+                    // 1. Show Party Hamster GIF
+                    gifGraphic.style.display = 'block';
+                    gifGraphic.style.animation = 'smoothFade 0.8s ease forwards';
+                    
+                    // 2. Reveal the special standalone Snowman Promise line at the very end
+                    setTimeout(() => {
+                        promiseBlock.style.display = 'block';
+                        promiseBlock.style.animation = 'smoothFade 1s ease-out forwards';
+                        
+                        // Auto scroll to bottom so she sees the final surprise instantly
+                        const canvas = document.getElementById('letter-canvas');
+                        canvas.scrollTo({ top: canvas.scrollHeight, behavior: 'smooth' });
+                    }, 600);
+                }
+            }
+            typeLetter();
+        }
+    </script>
+</body>
+</html>
