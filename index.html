@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For SIA ✨</title>
+    <title>For Surfy ✨</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2 family=Caveat:wght@600&family=Fredoka:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fredoka:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
     
     <style>
         * {
@@ -271,14 +271,14 @@
     <img src="https://media.tenor.com/5V8Mv-eE0mIAAAAi/hello-kitty-hug.gif" class="floating-sticker k2" alt="Kitty Hug">
     <img src="https://media.tenor.com/wob9fP0NAtQAAAAi/sad-hamster.gif" class="floating-sticker h1" alt="Hamster">
 
-    <!-- 🎵 AUDIO SOURCE -->
+    <!-- 🎵 LOCAL AUDIO FILE SOURCE FROM YOUR FOLDER -->
     <audio id="khat-audio-core" loop src="khat.mp3"></audio>
 
-    <!-- ⏱️ LIVE REAL-TIME COUNTDOWN TIMER -->
+    <!-- ⏱️ 10 SECONDS LIVE TIMER SCREEN -->
     <div id="countdown-screen">
         <img src="https://media.tenor.com/wob9fP0NAtQAAAAi/sad-hamster.gif" class="timer-hamster" alt="Waiting Hamster">
         <div class="timer-title" id="teasing-text">Sabar ka phal meetha hota hai... 🌸</div>
-        <div class="timer-digits" id="live-hub-clock">00:00:00</div>
+        <div class="timer-digits" id="live-hub-clock">00:00:10</div>
         <p class="timer-sub">Chupchaap countdown dekho, zyada jaldi nahi! 🤫</p>
     </div>
 
@@ -316,7 +316,6 @@
             "Itna intezar toh crush ka bhi nahi kiya hoga? 😜",
             "Chupchaap screen ko ghoorna band karo! 👀",
             "Pata hai tum bohot excited ho, thoda aur ruko! 🤫",
-            "Yeh timer chal nahi raha ya meri dhadkan tez hai? 🥺",
             "Ji haan, aapki curiosity ka band bajne waala hai... ✨",
             "Arey bas thodi der aur, fir khulega secret portal! 🪐"
         ];
@@ -331,27 +330,22 @@
             }, 400);
         }, 4000);
 
-        // 1. LIVE REAL-TIME COUNTDOWN ENGINE UNTIL MIDNIGHT
+        // ⏱️ EXACT 10 SECONDS LIVE TIMER LOGIC
+        let timeLeft = 10; 
+
         const clockTicking = setInterval(() => {
-            const now = new Date();
-            const targetMidnight = new Date();
-            targetMidnight.setHours(24, 0, 0, 0); 
-
-            const difference = targetMidnight - now;
-
-            if (difference <= 0) {
+            if (timeLeft <= 0) {
                 clearInterval(clockTicking);
+                clockDisplay.innerHTML = "00:00:00";
                 unlockSurpriseVibe();
             } else {
-                const hours = String(Math.floor((difference / (1000 * 60 * 60)) % 24)).padStart(2, '0');
-                const minutes = String(Math.floor((difference / (1000 * 60)) % 60)).padStart(2, '0');
-                const seconds = String(Math.floor((difference / 1000) % 60)).padStart(2, '0');
-                
-                clockDisplay.innerHTML = `${hours}:${minutes}:${seconds}`;
+                const seconds = String(timeLeft).padStart(2, '0');
+                clockDisplay.innerHTML = `00:00:${seconds}`;
+                timeLeft--;
             }
         }, 1000);
 
-        // 2. UNLOCK ENGINE TRIGGER AT 12:00 AM SHARP
+        // 2. UNLOCK ENGINE TRIGGER AT 0 SECONDS
         function unlockSurpriseVibe() {
             countdownScreen.style.opacity = '0';
             setTimeout(() => {
@@ -366,7 +360,7 @@
             if(music) {
                 music.volume = 1.0;
                 music.play().catch(err => {
-                    console.log("Audio gesture check handled.");
+                    console.log("Audio waiting for envelope gesture tap activation frame.");
                 });
             }
         }
@@ -409,12 +403,11 @@
                     gifGraphic.style.display = 'block';
                     gifGraphic.style.animation = 'smoothFade 0.8s ease forwards';
                     
-                    // 2. Reveal the special standalone Snowman Promise line at the very end
+                    // 2. Reveal the special standalone Snowman Promise line
                     setTimeout(() => {
                         promiseBlock.style.display = 'block';
                         promiseBlock.style.animation = 'smoothFade 1s ease-out forwards';
                         
-                        // Auto scroll to bottom so she sees the final surprise instantly
                         const canvas = document.getElementById('letter-canvas');
                         canvas.scrollTo({ top: canvas.scrollHeight, behavior: 'smooth' });
                     }, 600);
